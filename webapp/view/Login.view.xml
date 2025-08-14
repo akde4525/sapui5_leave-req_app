@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="leavereqapp.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page id="page" backgroundDesign="Solid">
+        <content>
+            <VBox width="100%" height="100%" alignItems="Center" justifyContent="Center">
+                
+                
+                <Text text="🗓️  Leave Request App" class="appTitle" />
+
+           <VBox class="loginContainer" alignItems="Stretch" justifyContent="Center">
+              <Text text="Please Log In" class="loginSubtitle" />
+
+   
+               <Input
+                    id="empId"
+                    placeholder="👤 Enter Employee ID"
+                    width="100%"
+                    class="inputField" />
+
+
+                  <Select
+                     id="roleSelect"
+                     selectedKey="employee"
+                     width="100%"
+                     class="styledSelect">
+                   <items>
+                     <core:Item key="employee" text="Employee" />
+                     <core:Item key="manager" text="Manager" />
+                    </items>
+                 </Select>
+
+
+   
+                  <Button
+                       text="🔐 Login"
+                       press="onLogin"
+                       type="Emphasized"
+                       width="100%"
+                       class="loginButton" />
+                   </VBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

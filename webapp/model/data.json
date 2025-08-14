@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "employeeId": "E001",
+      "name": "Akash",
+      "role": "employee",
+      "department": "Engineering",
+      "managerId": "M001"
+    },
+    {
+      "employeeId": "E002",
+      "name": "Vidhi",
+      "role": "employee",
+      "department": "Design",
+      "managerId": "M002"
+    },
+    {
+      "employeeId": "M001",
+      "name": "Pramod Basetti",
+      "role": "manager",
+      "department": "HR"
+    },
+    {
+      "employeeId": "M002",
+      "name": "Sajal Kumar Ghosh",
+      "role": "manager",
+      "department": "Design"
+    }
+  ],
+  "leaveRequests": [
+    {
+      "requestId": "LR001",
+      "employeeId": "E001",
+      "name": "Akash",
+      "fromDate": "2025-08-10",
+      "toDate": "2025-08-12",
+      "reason": "Medical Leave",
+      "type": "Sick Leave",
+      "status": "Pending",
+      "managerId": "M001"
+    },
+    {
+      "requestId": "LR002",
+      "employeeId": "E002",
+      "name": "Vidhi",
+      "fromDate": "2025-07-20",
+      "toDate": "2025-07-22",
+      "reason": "Family Function",
+      "type": "Casual Leave",
+      "status": "Approved",
+      "managerId": "M002"
+    }
+  ],
+  "leaveQuotas": {
+    "E001": {
+      "Casual Leave": 12,
+      "Sick Leave": 8,
+      "Earned Leave": 15
+    },
+    "E002": {
+      "Casual Leave": 12,
+      "Sick Leave": 8,
+      "Earned Leave": 15
+    }
+  },
+  "leaveBalances": {
+    "E001": {
+      "Casual Leave": 12,
+      "Sick Leave": 7,
+      "Earned Leave": 15
+    },
+    "E002": {
+      "Casual Leave": 11,
+      "Sick Leave": 8,
+      "Earned Leave": 15
+    }
+  },
+  "leaveHistory": [
+    {
+      "requestId": "LR001",
+      "action": "Submitted",
+      "timestamp": "2025-08-08T10:00:00",
+      "by": "E001"
+    },
+    {
+      "requestId": "LR002",
+      "action": "Submitted",
+      "timestamp": "2025-07-18T09:30:00",
+      "by": "E002"
+    },
+    {
+      "requestId": "LR002",
+      "action": "Approved",
+      "timestamp": "2025-07-19T14:00:00",
+      "by": "M001"
+    }
+  ],
+  "leaveTypes": [
+    {
+      "key": "casual",
+      "text": "Casual Leave",
+      "maxDays": 3
+    },
+    {
+      "key": "sick",
+      "text": "Sick Leave",
+      "maxDays": 5
+    },
+    {
+      "key": "earned",
+      "text": "Earned Leave",
+      "maxDays": 10
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<mvc:View xmlns:unified="sap.ui.unified"
+    controllerName="leavereqapp.controller.EmployeeDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page id="employeePage" title="Employee Dashboard" backgroundDesign="Solid">
+        <content>
+            <VBox class="dashboardContainer" alignItems="Center" justifyContent="Start">
+                
+               
+                <Text id="welcomeText" text="👋 Welcome, Employee!" class="welcomeText" />
+
+             
+                <IconTabBar id="employeeTabs" class="tabBar" expandable="true">
+                    <items>
+
+                      
+                        <IconTabFilter text="Apply Leave" icon="sap-icon://add" key="apply">
+                            <VBox class="formCard" alignItems="Stretch">
+                                <Text text="📝 Apply for Leave" class="sectionTitle" />
+
+                                <DatePicker id="fromDate" placeholder="From Date" width="100%" class="inputField" />
+                                <DatePicker id="toDate" placeholder="To Date" width="100%" class="inputField" />
+                                <Input id="reason" placeholder="Reason for Leave" width="100%" class="inputField" />
+
+                                <Select id="leaveType" selectedKey="casual" width="100%" class="inputField">
+                                    <items>
+                                        <core:Item key="casual" text="Casual Leave" />
+                                        <core:Item key="sick" text="Sick Leave" />
+                                        <core:Item key="earned" text="Earned Leave" />
+                                    </items>
+                                </Select>
+
+                                <Button text="Submit Leave Request" press="onSubmitLeave" type="Emphasized" class="submitButton" />
+                            </VBox>
+                        </IconTabFilter>
+
+                     
+                        <IconTabFilter text="My Leaves" icon="sap-icon://calendar" key="myLeaves">
+                            <VBox class="tableCard">
+                                <Text text="📅 Leave History" class="sectionTitle" />
+                                
+                                <HBox justifyContent="End">
+                                <Button text="Download Leave History" icon="sap-icon://download" press="onDownloadExcel" class="downloadButton" />
+                                </HBox>
+
+                                <Table id="leaveTable" items="{dataModel>/leaveRequests}" inset="false">
+                                    <columns>
+                                        <Column><Text text="From" /></Column>
+                                        <Column><Text text="To" /></Column>
+                                        <Column><Text text="Type" /></Column>
+                                        <Column><Text text="Reason" /></Column>
+                                        <Column><Text text="Status" /></Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{dataModel>fromDate}" />
+                                                <Text text="{dataModel>toDate}" />
+                                                <Text text="{dataModel>type}" />
+                                                <Text text="{dataModel>reason}" />
+                                                <Text text="{dataModel>status}" />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                                <Text text="📅  Leave Calendar" class="sectionTitle" />
+                                <unified:Calendar id="leaveCalendar" width="100%" />
+                            </VBox>
+                        </IconTabFilter>
+
+                        
+                        <IconTabFilter text="Balances" icon="sap-icon://pie-chart" key="balances" >
+                            <VBox class="balanceCard">
+                                <Text text="📊 Leave Balances" class="sectionTitle" />
+                                <ObjectListItem title="Casual Leave" number="{dataModel>/leaveBalance/casual}" numberUnit="days remaining" />
+                                <ObjectListItem title="Sick Leave" number="{dataModel>/leaveBalance/sick}" numberUnit="days remaining" />
+                                <ObjectListItem title="Earned Leave" number="{dataModel>/leaveBalance/earned}" numberUnit="days remaining" />
+                            </VBox>
+                        </IconTabFilter>
+
+                    </items>
+                </IconTabBar>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

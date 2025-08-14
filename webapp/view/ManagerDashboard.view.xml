@@ -1,0 +1,49 @@
+<mvc:View
+    controllerName="leavereqapp.controller.ManagerDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+
+    <Page title="Manager Dashboard" backgroundDesign="Solid">
+        <content>
+            <VBox class="dashboardContainer" alignItems="Center" justifyContent="Start">
+
+                <HBox class="headerBar" alignItems="Center" justifyContent="Center">
+                    <Text text="👨‍💼 Welcome, Manager!" class="welcomeText" />
+                </HBox>
+
+                <VBox class="tableCard">
+                    <Text text="📋 Leave Requests" class="sectionTitle" />
+
+                    <Table id="managerLeaveTable" items="{dataModel>/myTeamRequests}" inset="false">
+                        <columns>
+                            <Column><Text text="Employee ID" /></Column>
+                            <Column><Text text="Name" /></Column>
+                            <Column><Text text="From Date" /></Column>
+                            <Column><Text text="To Date" /></Column>
+                            <Column><Text text="Reason" /></Column>
+                            <Column><Text text="Status" /></Column>
+                            <Column><Text text="Actions" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem type="Active">
+                                <cells>
+                                    <Text text="{dataModel>employeeId}" />
+                                    <Text text="{dataModel>name}" />
+                                    <Text text="{dataModel>fromDate}" />
+                                    <Text text="{dataModel>toDate}" />
+                                    <Text text="{dataModel>reason}" />
+                                    <Text text="{dataModel>status}" />
+                                    <FlexBox class="actionButtons" wrap="Wrap" justifyContent="SpaceAround" alignItems="Center">
+                                        <Button text="Approve" type="Accept" press="onApprove" />
+                                        <Button text="Reject" type="Reject" press="onReject" />
+                                    </FlexBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
