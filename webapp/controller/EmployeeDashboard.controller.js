@@ -1,11 +1,13 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/m/MessageToast",
-    "sap/ui/export/Spreadsheet"
-], function (Controller, MessageToast, Spreadsheet) {
+    "sap/ui/export/Spreadsheet",
+    "leavereqapp/util/formatter"
+], function (Controller, MessageToast, Spreadsheet, formatter) {
     "use strict";
 
     return Controller.extend("leavereqapp.controller.EmployeeDashboard", {
+        formatter:  formatter,
         onInit: function () {
             const oRouter = sap.ui.core.UIComponent.getRouterFor(this);
             oRouter.getRoute("employeeDashboard").attachMatched(this.onRouteMatched, this);
@@ -56,38 +58,48 @@ sap.ui.define([
             });
         },
 
-        calculateLeaveBalance: function () {
-            const oModel = this.getOwnerComponent().getModel("dataModel");
-            const user = oModel.getProperty("/loggedInUser");
-            const allRequests = oModel.getProperty("/leaveRequests") || [];
+calculateLeaveBalance: function () {
+    const oModel = this.getOwnerComponent().getModel("dataModel");
+    const user = oModel.getProperty("/loggedInUser");
+    const allRequests = oModel.getProperty("/leaveRequests") || [];
 
-            const myApprovedRequests = allRequests.filter(r =>
-                r.employeeId === user.employeeId && r.status === "Approved"
-            );
+    const myApprovedRequests = allRequests.filter(r =>
+        r.employeeId === user.employeeId && r.status === "Approved"
+    );
 
-            const quotas = oModel.getProperty("/leaveQuotas/" + user.employeeId);
+    const quotas = oModel.getProperty("/leaveQuotas/" + user.employeeId);
 
-            const balance = {
-                casual: quotas["Casual Leave"],
-                sick: quotas["Sick Leave"],
-                earned: quotas["Earned Leave"]
-            };
+    const balance = {
+        casual: quotas["Casual Leave"],
+        sick: quotas["Sick Leave"],
+        earned: quotas["Earned Leave"]
+    };
 
-            const typeMap = {
-                "casual leave": "casual",
-                "sick leave": "sick",
-                "earned leave": "earned"
-            };
+    const typeMap = {
+        "casual leave": "casual",
+        "casual": "casual",
+        "sick leave": "sick",
+        "sick": "sick",
+        "earned leave": "earned",
+        "earned": "earned"
+    };
 
-            myApprovedRequests.forEach(r => {
-                const key = typeMap[r.type?.toLowerCase()];
-                if (key && balance[key] !== undefined) {
-                    balance[key] -= 1;
-                }
-            });
+    myApprovedRequests.forEach(r => {
+        const key = typeMap[r.type?.toLowerCase()];
+        if (key && balance[key] !== undefined) {
+            const from = new Date(r.fromDate);
+            const to = new Date(r.toDate);
 
-            oModel.setProperty("/leaveBalance", balance);
-        },
+            // Calculate number of days (inclusive)
+            const timeDiff = to.getTime() - from.getTime();
+            const days = Math.floor(timeDiff / (1000 * 3600 * 24)) + 1;
+
+            balance[key] -= days;
+        }
+    });
+
+    oModel.setProperty("/leaveBalance", balance);
+},
 
        onSubmitLeave: function () {
             const oModel = this.getOwnerComponent().getModel("dataModel");

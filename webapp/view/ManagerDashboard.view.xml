@@ -2,18 +2,53 @@
     controllerName="leavereqapp.controller.ManagerDashboard"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
-    xmlns:layout="sap.ui.layout">
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core">
 
     <Page title="Manager Dashboard" backgroundDesign="Solid">
         <content>
             <VBox class="dashboardContainer" alignItems="Center" justifyContent="Start">
 
+                <!-- Header -->
                 <HBox class="headerBar" alignItems="Center" justifyContent="Center">
                     <Text text="👨‍💼 Welcome, Manager!" class="welcomeText" />
                 </HBox>
 
+                <!-- Filters Toolbar -->
+                <Toolbar>
+                    <Label text="Leave Status:" />
+                    <Select id="statusFilter" change="onFilterChange" width="10rem">
+                        <items>
+                            <core:Item key="" text="All" />
+                            <core:Item key="Pending" text="Pending" />
+                            <core:Item key="Approved" text="Approved" />
+                            <core:Item key="Rejected" text="Rejected" />
+                        </items>
+                    </Select>
+
+                    <Label text="Employee Name:" />
+                    <Input id="nameFilter" placeholder="Enter name" liveChange="onFilterChange" width="10rem" />
+
+                    <Label text="Type of Leave:" />
+                    <Select id="typeFilter" change="onFilterChange" width="10rem">
+                        <items>
+                            <core:Item key="" text="All" />
+                            <core:Item key="Sick Leave" text="Sick Leave" />
+                            <core:Item key="Casual Leave" text="Casual Leave" />
+                            <core:Item key="Earned Leave" text="Earned Leave" />
+                        </items>
+                    </Select>
+
+                    <ToolbarSpacer />
+                    <Button text="Clear Filters" icon="sap-icon://decline" press="onClearFilters" />
+                </Toolbar>
+
+                <!-- Leave Requests Table -->
                 <VBox class="tableCard">
-                    <Text text="📋 Leave Requests" class="sectionTitle" />
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="📋 Leave Requests" class="sectionTitle" />
+                        <Button text="Export to Excel" icon="sap-icon://excel-attachment" press="onExportToExcel" />
+                    </HBox>
 
                     <Table id="managerLeaveTable" items="{dataModel>/myTeamRequests}" inset="false">
                         <columns>
@@ -22,6 +57,7 @@
                             <Column><Text text="From Date" /></Column>
                             <Column><Text text="To Date" /></Column>
                             <Column><Text text="Reason" /></Column>
+                            <Column><Text text="Type of Leave" /></Column>
                             <Column><Text text="Status" /></Column>
                             <Column><Text text="Actions" /></Column>
                         </columns>
@@ -33,6 +69,7 @@
                                     <Text text="{dataModel>fromDate}" />
                                     <Text text="{dataModel>toDate}" />
                                     <Text text="{dataModel>reason}" />
+                                    <Text text="{dataModel>type}" />
                                     <Text text="{dataModel>status}" />
                                     <FlexBox class="actionButtons" wrap="Wrap" justifyContent="SpaceAround" alignItems="Center">
                                         <Button text="Approve" type="Accept" press="onApprove" />
